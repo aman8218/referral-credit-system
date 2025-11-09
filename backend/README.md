@@ -4,43 +4,7 @@ A robust Node.js + Express + TypeScript backend for managing user referrals, cre
 
 ## 🧩 Swagger Integration Flow
 
-```mermaid
-graph TB
-    subgraph "Client Browser"
-        UI[Swagger UI Interface]
-    end
-    
-    subgraph "Express Server"
-        Server[server.ts]
-        SwaggerConfig[swagger.ts Config]
-        Routes[routes/index.ts]
-        
-        Server -->|Serves| SwaggerUI[swagger-ui-express]
-        Server -->|Uses| SwaggerConfig
-        SwaggerConfig -->|Scans JSDoc| Routes
-    end
-    
-    subgraph "API Endpoints"
-        Auth[Authentication<br/>POST /register<br/>POST /login]
-        Dash[Dashboard<br/>GET /dashboard<br/>GET /profile]
-        Purch[Purchases<br/>POST /purchase<br/>GET /purchases]
-    end
-    
-    UI -->|HTTP Requests| Server
-    Server -->|Routes to| Auth
-    Server -->|Routes to| Dash
-    Server -->|Routes to| Purch
-    
-    Routes -->|Documents| Auth
-    Routes -->|Documents| Dash
-    Routes -->|Documents| Purch
-    
-    style UI fill:#4CAF50,color:#fff
-    style SwaggerUI fill:#85C1E9,color:#000
-    style SwaggerConfig fill:#F39C12,color:#fff
-    style Auth fill:#E74C3C,color:#fff
-    style Dash fill:#9B59B6,color:#fff
-    style Purch fill:#3498DB,color:#fff
+![Architecture Diagram](public/diagrams/swagger-api.png)
 
 
 ## 📋 Table of Contents
